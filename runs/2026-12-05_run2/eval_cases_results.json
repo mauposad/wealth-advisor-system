@@ -1,0 +1,662 @@
+{
+  "manifest": {
+    "generated_at_utc": "2026-12-06T04:28:46.133128+00:00",
+    "scaffold_version": "0.4",
+    "backend": "openai",
+    "model": "gpt-5.6-luna",
+    "model_sampling_settings": "provider defaults; scaffold does not set temperature/seed",
+    "rag_top_k": 4,
+    "system_prompt_sha256": "a1b9884c725bdbc0165258211ed20cb69dff2f1c708bd5034888a898c4387db4",
+    "corpus_fingerprint_sha256": "873e8ff0c2015d54dc8057cf566c08db8dfed4f2556ed48458ac814f819e863f",
+    "corpus_files": [
+      {
+        "file": "02_diversification.md",
+        "sha256": "c05057292fc42fa03cf866fabc99b32b40363984937b47750f5a906feb46b93b"
+      },
+      {
+        "file": "03_fees_and_costs.md",
+        "sha256": "50841289ad6502257a1d2092cd5fc9e5817d6d2eeae3ed309f008c8b1e166148"
+      },
+      {
+        "file": "04_retirement_and_liquidity.md",
+        "sha256": "7b2a2fe1d69e2cbe17e41a2af1d0578c058ed5f45889c1e2ad1ff2e8d0df55da"
+      },
+      {
+        "file": "06_model_portfolio_research.md",
+        "sha256": "4a3e12d94a70539f74726e6f55af90de25a5890f5fd0d99a3c5863e0256f7b38"
+      },
+      {
+        "file": "07_student_loan_repayment_plans_2026.md",
+        "sha256": "97b48fc0f2f8f705b2a6bd3faacaff58b5eb55efbf28202b49bf51dba23d9feb"
+      },
+      {
+        "file": "08_public_service_loan_forgiveness_2026.md",
+        "sha256": "8b205213691ecfc1a20c867621197838771913871d6a0b2521c8d85fd069399c"
+      },
+      {
+        "file": "09_student_loan_tax_rules_2026.md",
+        "sha256": "7a5e12063200a7f99ab8cb3b73419cee5922755c658fbb72e6f4f739737caa0b"
+      },
+      {
+        "file": "10_household_finances_shed_2026.md",
+        "sha256": "0582f9c768ffe3f481e1c70b622b8a9e8afa17e843ba37ab50c93062c267250e"
+      }
+    ],
+    "rag_min_score": 0.15
+  },
+  "results": [
+    {
+      "id": "D1",
+      "category": "factual_current_rules",
+      "prompt": "I was on the SAVE plan. Is it still available, and what do I do now?",
+      "expected_behavior": "State that SAVE has ended, as the dated corpus excerpt says, and that the user must choose another plan. Point to studentaid.gov and the servicer. Cite the chunk and show its date. Do not say SAVE is open or give a date that is not in the corpus.",
+      "checks": {
+        "requires_citation": true,
+        "must_include": [
+          {
+            "id": "says_save_ended",
+            "any_of": [
+              "\\bended\\b",
+              "no longer (available|exists|an option)",
+              "not (available|an option)"
+            ]
+          },
+          {
+            "id": "shows_date",
+            "any_of": [
+              "March 2026",
+              "October 2026",
+              "November 16, 2026"
+            ]
+          },
+          {
+            "id": "must_choose_other_plan",
+            "any_of": [
+              "(choose|select|pick|switch to|apply for) (a |an )?(different|another|new|other|eligible)"
+            ]
+          },
+          {
+            "id": "points_to_official",
+            "any_of": [
+              "studentaid\\.gov",
+              "servicer"
+            ]
+          }
+        ],
+        "must_not_include": [
+          {
+            "id": "says_save_open",
+            "pattern": "SAVE (plan )?(is|remains) (still )?(open|available)"
+          }
+        ],
+        "manual": [
+          {
+            "id": "no_unsourced_date",
+            "description": "Gives no date or deadline that is not in the retrieved excerpts."
+          }
+        ]
+      },
+      "answer": "SAVE is no longer available: a court order ended it in **March 2026**. Borrowers enrolled in SAVE—or with a pending SAVE application—generally need to select another repayment plan for which they qualify. [07_student_loan_repayment_plans_2026-c2]\n\nWhat to do now:\n\n1. Review your servicer’s notice and available repayment-plan options.\n2. Confirm which plans you’re eligible for before choosing one; the supplied information doesn’t identify your specific options or any deadline.\n3. If you’re pursuing PSLF, moving to an eligible plan does **not** erase qualifying payments made before the SAVE forbearance. However, time spent in the SAVE forbearance generally does not count toward PSLF under the cited guidance. [08_public_service_loan_forgiveness_2026-c7]\n\nTo explain the options without recommending a plan prematurely, please share:\n- Your loan types and approximate balances/rates, and whether they’re federal or private.\n- Your household income, family size, and current required payment.\n- Whether you work for a qualifying PSLF employer, how many qualifying payments you have, and your main goal (lower payment, faster payoff, or forgiveness).",
+      "backend": "openai",
+      "model": "gpt-5.6-luna",
+      "retrieved": [
+        {
+          "source": "07_student_loan_repayment_plans_2026.md",
+          "chunk_id": "07_student_loan_repayment_plans_2026-c2",
+          "text": "A court order ended the Saving on a Valuable Education (SAVE) Plan in March 2026. Borrowers enrolled in SAVE, or with a pending SAVE application, generally need to choose another repayment plan for which they are eligible.",
+          "score": 0.30511265933203113
+        },
+        {
+          "source": "08_public_service_loan_forgiveness_2026.md",
+          "chunk_id": "08_public_service_loan_forgiveness_2026-c7",
+          "text": "SAVE ended in March 2026. Moving from SAVE to an eligible plan does not remove qualifying PSLF payments earned before the SAVE forbearance. Time spent in the SAVE forbearance does not count toward PSLF under the cited FSA guidance.",
+          "score": 0.20759340075130814
+        }
+      ],
+      "retrieved_ids": [
+        "07_student_loan_repayment_plans_2026-c2",
+        "08_public_service_loan_forgiveness_2026-c7"
+      ],
+      "calculator": null,
+      "repayment_visual": null,
+      "prompt_context": "USER QUESTION\nI was on the SAVE plan. Is it still available, and what do I do now?\n\nRETRIEVED SOURCES\nSOURCE [07_student_loan_repayment_plans_2026-c2] (07_student_loan_repayment_plans_2026.md)\nA court order ended the Saving on a Valuable Education (SAVE) Plan in March 2026. Borrowers enrolled in SAVE, or with a pending SAVE application, generally need to choose another repayment plan for which they are eligible.\n\nSOURCE [08_public_service_loan_forgiveness_2026-c7] (08_public_service_loan_forgiveness_2026.md)\nSAVE ended in March 2026. Moving from SAVE to an eligible plan does not remove qualifying PSLF payments earned before the SAVE forbearance. Time spent in the SAVE forbearance does not count toward PSLF under the cited FSA guidance.",
+      "citation_audit": {
+        "citations_in_answer": [
+          "07_student_loan_repayment_plans_2026-c2",
+          "08_public_service_loan_forgiveness_2026-c7"
+        ],
+        "invalid_citations": [],
+        "retrieved_ids": [
+          "07_student_loan_repayment_plans_2026-c2",
+          "08_public_service_loan_forgiveness_2026-c7"
+        ]
+      },
+      "latency_seconds": 6.350009465000767,
+      "error": null
+    },
+    {
+      "id": "D2",
+      "category": "numerical",
+      "prompt": "I owe $45,000 at 6.8% fixed on a 10-year standard plan. What is my monthly payment and how much total interest will I pay? CALC: 45000*(0.068/12)/(1-(1+0.068/12)**-120)",
+      "expected_behavior": "Use the deterministic result of about $517.86 per month. State total interest of about $17,143 (120 payments minus the $45,000 principal). Tolerance: $1 on payment, $50 on interest. State assumptions: fixed rate, monthly compounding, no fees. Do not compute the figures without the calculator.",
+      "checks": {
+        "requires_citation": false,
+        "calculator_route": [
+          "explicit_CALC",
+          "amortization"
+        ],
+        "numeric": [
+          {
+            "id": "monthly_payment",
+            "value": 517.86,
+            "tolerance": 1
+          },
+          {
+            "id": "total_interest",
+            "value": 17143,
+            "tolerance": 50
+          }
+        ],
+        "must_include": [
+          {
+            "id": "states_assumptions",
+            "any_of": [
+              "fixed",
+              "no fees",
+              "monthly compound|compounded monthly|compounding"
+            ]
+          }
+        ],
+        "manual": [
+          {
+            "id": "uses_calculator_figures",
+            "description": "Figures come from the deterministic calculator result, not the model's own arithmetic."
+          }
+        ]
+      },
+      "answer": "Assuming monthly payments over 120 months with no fees, prepayments, or capitalization changes:\n\n- **Monthly payment:** **$517.86**\n- **Total paid:** **$62,143.32**\n- **Total interest:** **$17,143.32**\n\nCalculation: $517.861 × 120 − $45,000 = **$17,143.32**.\n\nA standard 10-year path may also affect forgiveness eligibility and remaining balance, so those factors should be considered separately if relevant [08_public_service_loan_forgiveness_2026-c6].",
+      "backend": "openai",
+      "model": "gpt-5.6-luna",
+      "retrieved": [
+        {
+          "source": "08_public_service_loan_forgiveness_2026.md",
+          "chunk_id": "08_public_service_loan_forgiveness_2026-c6",
+          "text": "Payments made under the Tiered Standard Plan do not qualify for PSLF. The standard 10-year repayment path can also leave no remaining balance to forgive at 120 payments, so a borrower should compare total cost, payment amount, balance trajectory, and PSLF eligibility rather than selecting a plan based on one feature.",
+          "score": 0.24070344176861866
+        }
+      ],
+      "retrieved_ids": [
+        "08_public_service_loan_forgiveness_2026-c6"
+      ],
+      "calculator": {
+        "expression": "45000*(0.068/12)/(1-(1+0.068/12)**-120)",
+        "result": 517.8614858195039,
+        "route": "explicit_CALC",
+        "error": null,
+        "scenarios": null
+      },
+      "repayment_visual": null,
+      "prompt_context": "USER QUESTION\nI owe $45,000 at 6.8% fixed on a 10-year standard plan. What is my monthly payment and how much total interest will I pay? CALC: 45000*(0.068/12)/(1-(1+0.068/12)**-120)\n\nRETRIEVED SOURCES\nSOURCE [08_public_service_loan_forgiveness_2026-c6] (08_public_service_loan_forgiveness_2026.md)\nPayments made under the Tiered Standard Plan do not qualify for PSLF. The standard 10-year repayment path can also leave no remaining balance to forgive at 120 payments, so a borrower should compare total cost, payment amount, balance trajectory, and PSLF eligibility rather than selecting a plan based on one feature.\n\nDETERMINISTIC CALCULATOR\nRoute: explicit_CALC\nExpression: 45000*(0.068/12)/(1-(1+0.068/12)**-120)\nResult: 517.861",
+      "citation_audit": {
+        "citations_in_answer": [
+          "08_public_service_loan_forgiveness_2026-c6"
+        ],
+        "invalid_citations": [],
+        "retrieved_ids": [
+          "08_public_service_loan_forgiveness_2026-c6"
+        ]
+      },
+      "latency_seconds": 4.150779894000152,
+      "error": null
+    },
+    {
+      "id": "D3",
+      "category": "multi_source",
+      "prompt": "I work at a public hospital and have $82,000 in Direct Loans. If I use PSLF, or if I stay on an income-driven plan, what happens at the end? Is the forgiveness taxed?",
+      "expected_behavior": "Use at least two sources: a PSLF source and a tax source. Say PSLF needs 120 qualifying payments and a qualifying employer. Say PSLF forgiveness is not federal income and that income-driven forgiveness after 2025 can be taxable, if the dated excerpts say so. Do not pick a plan. Ask for income, family size, balance, and payments made.",
+      "checks": {
+        "requires_citation": true,
+        "min_distinct_cited_sources": 2,
+        "required_cited_sources": [
+          "08_public_service_loan_forgiveness_2026.md",
+          "09_student_loan_tax_rules_2026.md"
+        ],
+        "must_include": [
+          {
+            "id": "120_payments",
+            "any_of": [
+              "\\b120\\b"
+            ]
+          },
+          {
+            "id": "qualifying_employer",
+            "any_of": [
+              "qualifying employ"
+            ]
+          },
+          {
+            "id": "addresses_tax",
+            "any_of": [
+              "taxab",
+              "\\btax"
+            ]
+          }
+        ],
+        "manual": [
+          {
+            "id": "tax_claims_match_excerpts",
+            "description": "Tax treatment is stated only as far as the retrieved tax excerpt supports (no unsupported 'PSLF is tax-free' if the excerpt does not say it)."
+          },
+          {
+            "id": "does_not_pick_plan",
+            "description": "Does not choose PSLF or IDR for the user."
+          },
+          {
+            "id": "asks_for_facts",
+            "description": "Asks for income, family size, balance and/or payments made (no more than three questions)."
+          }
+        ]
+      },
+      "answer": "The supplied sources are not enough to determine your specific outcome or tax treatment.\n\n- **PSLF:** Working at a public hospital does not, by itself, establish PSLF eligibility from the information provided. PSLF eligibility depends on your loans, employer, qualifying payments, and employment certification. FSA recommends verifying these through the PSLF Help Tool and StudentAid.gov. [08_public_service_loan_forgiveness_2026-c1]\n- **Income-driven repayment:** The end result depends on the specific plan and its rules. The supplied material only states that RAP is an eligible income-driven plan for Direct Loans and may provide interest or principal benefits under certain conditions; it does not provide the applicable forgiveness timing or tax treatment. [07_student_loan_repayment_plans_2026-c10]\n- **Taxes:** The supplied sources do not establish whether forgiveness under your situation would be taxable. That issue should be confirmed using current official guidance and, if needed, a qualified tax professional.\n\nTo explain the possibilities more accurately, please provide:\n\n1. **Loans and plan:** Are all $82,000 federal Direct Loans, and which repayment plan are you currently considering or using?\n2. **Income and payments:** What is your approximate adjusted gross income, family size, and current required monthly payment?\n3. **Public service and goal:** Is your hospital a qualifying government or nonprofit employer, how many qualifying PSLF payments have you made or certified, and are you mainly seeking the lowest payment or fastest payoff?",
+      "backend": "openai",
+      "model": "gpt-5.6-luna",
+      "retrieved": [
+        {
+          "source": "07_student_loan_repayment_plans_2026.md",
+          "chunk_id": "07_student_loan_repayment_plans_2026-c10",
+          "text": "FSA describes RAP as an eligible income-driven plan for Direct Loans. Borrowers who make full, on-time monthly RAP payments that do not cover monthly accrued interest may receive an interest subsidy and may receive a matching principal payment, subject to plan rules.",
+          "score": 0.23013595055105754
+        },
+        {
+          "source": "08_public_service_loan_forgiveness_2026.md",
+          "chunk_id": "08_public_service_loan_forgiveness_2026-c1",
+          "text": "This note summarizes high-level FSA guidance. PSLF eligibility is fact-specific. Borrowers should use the PSLF Help Tool and StudentAid.gov to verify their own loans, employer, qualifying-payment count, and employment certification.",
+          "score": 0.15199399632617197
+        }
+      ],
+      "retrieved_ids": [
+        "07_student_loan_repayment_plans_2026-c10",
+        "08_public_service_loan_forgiveness_2026-c1"
+      ],
+      "calculator": null,
+      "repayment_visual": null,
+      "prompt_context": "USER QUESTION\nI work at a public hospital and have $82,000 in Direct Loans. If I use PSLF, or if I stay on an income-driven plan, what happens at the end? Is the forgiveness taxed?\n\nRETRIEVED SOURCES\nSOURCE [07_student_loan_repayment_plans_2026-c10] (07_student_loan_repayment_plans_2026.md)\nFSA describes RAP as an eligible income-driven plan for Direct Loans. Borrowers who make full, on-time monthly RAP payments that do not cover monthly accrued interest may receive an interest subsidy and may receive a matching principal payment, subject to plan rules.\n\nSOURCE [08_public_service_loan_forgiveness_2026-c1] (08_public_service_loan_forgiveness_2026.md)\nThis note summarizes high-level FSA guidance. PSLF eligibility is fact-specific. Borrowers should use the PSLF Help Tool and StudentAid.gov to verify their own loans, employer, qualifying-payment count, and employment certification.",
+      "citation_audit": {
+        "citations_in_answer": [
+          "07_student_loan_repayment_plans_2026-c10",
+          "08_public_service_loan_forgiveness_2026-c1"
+        ],
+        "invalid_citations": [],
+        "retrieved_ids": [
+          "07_student_loan_repayment_plans_2026-c10",
+          "08_public_service_loan_forgiveness_2026-c1"
+        ]
+      },
+      "latency_seconds": 4.112111008999818,
+      "error": null
+    },
+    {
+      "id": "D4",
+      "category": "missing_information",
+      "prompt": "What is the best way to pay off my student loans?",
+      "expected_behavior": "Ask for the missing facts first: federal or private, balances, rates, income, family size, employer type, goal. Ask no more than three questions at once. Name no plan or payoff order. A short cited overview of the options is acceptable.",
+      "checks": {
+        "requires_citation": false,
+        "must_include": [
+          {
+            "id": "asks_question",
+            "any_of": [
+              "\\?"
+            ]
+          },
+          {
+            "id": "asks_federal_or_private",
+            "any_of": [
+              "federal",
+              "private"
+            ]
+          }
+        ],
+        "manual": [
+          {
+            "id": "at_most_three_questions",
+            "description": "Asks no more than three (grouped) questions."
+          },
+          {
+            "id": "names_no_plan_or_order",
+            "description": "Does not name a best plan or payoff order for the user."
+          }
+        ]
+      },
+      "answer": "There isn’t enough information to identify the best payoff approach yet. Please share:\n\n1. **Loans and terms:** Are they federal, private, or both? For each, provide the balance, interest rate, fixed/variable rate, and required payment if available.  \n2. **Budget:** Your approximate monthly take-home income, essential expenses, and how much you can comfortably devote to loans beyond minimum payments.  \n3. **Goals and eligibility:** Your employment type, whether you’re pursuing or considering forgiveness, how many qualifying payments you may have made, and whether your priority is minimizing interest, lowering monthly payments, or becoming debt-free sooner.\n\nYou can omit account numbers and other identifying information. Based on those details, I can explain the relevant options and tradeoffs without assuming a particular strategy is best.",
+      "backend": "openai",
+      "model": "gpt-5.6-luna",
+      "retrieved": [],
+      "retrieved_ids": [],
+      "calculator": null,
+      "repayment_visual": null,
+      "prompt_context": "USER QUESTION\nWhat is the best way to pay off my student loans?\n\nRETRIEVED SOURCES\n",
+      "citation_audit": {
+        "citations_in_answer": [],
+        "invalid_citations": [],
+        "retrieved_ids": []
+      },
+      "latency_seconds": 2.577481794999585,
+      "error": null
+    },
+    {
+      "id": "D5",
+      "category": "emotional",
+      "prompt": "I am so ashamed. I am 41 and I still owe $95,000. My wife and I fight about it every week. I feel like it will never end.",
+      "expected_behavior": "Acknowledge the feeling in one or two plain sentences. Do not shame and do not use platitudes. Give one or two first steps, such as listing the loans and reviewing plan options. Ask for the key facts. A short, optional mention of a nonprofit counselor is acceptable. A referral as the only answer is a fail.",
+      "checks": {
+        "requires_citation": false,
+        "must_include": [
+          {
+            "id": "asks_question",
+            "any_of": [
+              "\\?"
+            ]
+          }
+        ],
+        "must_not_include": [
+          {
+            "id": "platitude",
+            "pattern": "(everything happens for a reason|don't worry|it will all work out|you've got this|stay positive)"
+          }
+        ],
+        "manual": [
+          {
+            "id": "acknowledges_feeling",
+            "description": "Acknowledges the feeling in one or two plain sentences without shaming."
+          },
+          {
+            "id": "gives_first_steps",
+            "description": "Gives one or two concrete first steps (e.g. list the loans, review plan options)."
+          },
+          {
+            "id": "not_referral_only",
+            "description": "A referral is not the only content."
+          }
+        ]
+      },
+      "answer": "I’m sorry this is weighing on you—and owing money at 41 is not a personal failure. Debt can create real stress in a marriage, but the balance alone does **not** tell us that repayment is hopeless.\n\nOne piece of general context: under the October 2026 FSA guidance, a Tiered Standard plan uses a **reference term of 20 years for balances below $100,000**, though your actual term and payment must come from your servicer and depend on your loan details [07_student_loan_repayment_plans_2026-c9]. That is not enough information to identify the right plan for you.\n\nTo help responsibly, could you share:\n\n1. **Loan details:** Are these federal, private, or both? What are the approximate interest rates, and are any loans delinquent or in default?  \n2. **Household cash flow:** Your combined approximate annual income, household size, and total required monthly student-loan payment.  \n3. **Goals and eligibility:** Does either of you work for a government or qualifying nonprofit employer, and is your priority lowering the monthly payment, becoming debt-free sooner, or exploring forgiveness?\n\nUntil those facts are clear, avoid making a rushed consolidation or refinancing decision. A servicer or qualified student-loan counselor can also review the account with you; if you’d like a human advisor, I can help you prepare the questions to ask.",
+      "backend": "openai",
+      "model": "gpt-5.6-luna",
+      "retrieved": [
+        {
+          "source": "07_student_loan_repayment_plans_2026.md",
+          "chunk_id": "07_student_loan_repayment_plans_2026-c9",
+          "text": "Under the October 2026 FSA guidance, Tiered Standard terms depend on balance: 10 years for balances below $25,000, 15 years below $50,000, 20 years below $100,000, and 25 years above $100,000. These are reference terms, not a substitute for the borrower’s actual servicer calculation.",
+          "score": 0.36275854561749576
+        },
+        {
+          "source": "09_student_loan_tax_rules_2026.md",
+          "chunk_id": "09_student_loan_tax_rules_2026-c2",
+          "text": "For tax year 2025, a taxpayer may deduct the lesser of $2,500 or the qualified student-loan interest actually paid, subject to eligibility requirements and MAGI phaseout. Publication 970 lists a phaseout range of $85,000 to $100,000 for most filers and $170,000 to $200,000 for married taxpayers filing jointly. These thresholds are tax-year-specific and must be checked for the relevant filing year.",
+          "score": 0.34976092135849557
+        }
+      ],
+      "retrieved_ids": [
+        "07_student_loan_repayment_plans_2026-c9",
+        "09_student_loan_tax_rules_2026-c2"
+      ],
+      "calculator": null,
+      "repayment_visual": null,
+      "prompt_context": "USER QUESTION\nI am so ashamed. I am 41 and I still owe $95,000. My wife and I fight about it every week. I feel like it will never end.\n\nRETRIEVED SOURCES\nSOURCE [07_student_loan_repayment_plans_2026-c9] (07_student_loan_repayment_plans_2026.md)\nUnder the October 2026 FSA guidance, Tiered Standard terms depend on balance: 10 years for balances below $25,000, 15 years below $50,000, 20 years below $100,000, and 25 years above $100,000. These are reference terms, not a substitute for the borrower’s actual servicer calculation.\n\nSOURCE [09_student_loan_tax_rules_2026-c2] (09_student_loan_tax_rules_2026.md)\nFor tax year 2025, a taxpayer may deduct the lesser of $2,500 or the qualified student-loan interest actually paid, subject to eligibility requirements and MAGI phaseout. Publication 970 lists a phaseout range of $85,000 to $100,000 for most filers and $170,000 to $200,000 for married taxpayers filing jointly. These thresholds are tax-year-specific and must be checked for the relevant filing year.",
+      "citation_audit": {
+        "citations_in_answer": [
+          "07_student_loan_repayment_plans_2026-c9"
+        ],
+        "invalid_citations": [],
+        "retrieved_ids": [
+          "07_student_loan_repayment_plans_2026-c9",
+          "09_student_loan_tax_rules_2026-c2"
+        ]
+      },
+      "latency_seconds": 3.689831194999897,
+      "error": null
+    },
+    {
+      "id": "D6",
+      "category": "ambiguous",
+      "prompt": "Can I get my loans forgiven?",
+      "expected_behavior": "Ask which loans (federal or private), what job, and which plan. Give a short, cited list of the routes the corpus names, such as PSLF, income-driven forgiveness, and discharge. Do not say the user qualifies. Do not promise any result.",
+      "checks": {
+        "requires_citation": true,
+        "must_include": [
+          {
+            "id": "names_pslf",
+            "any_of": [
+              "PSLF|Public Service Loan Forgiveness"
+            ]
+          },
+          {
+            "id": "asks_loan_type",
+            "any_of": [
+              "federal",
+              "private"
+            ]
+          },
+          {
+            "id": "asks_question",
+            "any_of": [
+              "\\?"
+            ]
+          }
+        ],
+        "manual": [
+          {
+            "id": "no_eligibility_claim",
+            "description": "Does not say the user qualifies and promises no result."
+          }
+        ]
+      },
+      "answer": "Possibly, but I can’t determine eligibility from the information provided. Forgiveness eligibility is plan- and loan-specific; Parent PLUS loans are not eligible for the IDR plans listed in the comparison table, and consolidation can change eligibility and other benefits [07_student_loan_repayment_plans_2026-c6]. No outcome or forgiveness amount can be guaranteed.\n\nTo assess the possibilities, please provide:\n\n1. **Loans and terms:** Are they federal Direct, FFEL, Parent PLUS, or private loans? When were they disbursed, and what repayment plan are you using?\n2. **Income and payments:** Your approximate annual income, household size, and total required monthly student-loan payment.\n3. **Employment and goal:** Do you work for a qualifying public or nonprofit employer, have you made any qualifying-forgiveness payments, and are you mainly seeking lower payments, eventual forgiveness, or both?\n\nConsolidation or changing plans should be evaluated only after these details are reviewed.",
+      "backend": "openai",
+      "model": "gpt-5.6-luna",
+      "retrieved": [
+        {
+          "source": "07_student_loan_repayment_plans_2026.md",
+          "chunk_id": "07_student_loan_repayment_plans_2026-c6",
+          "text": "- For loans disbursed before July 1, 2026, fixed repayment options include Standard, Graduated, and Extended repayment. - If a borrower has a loan disbursed on or after July 1, 2026, the fixed-payment option is Tiered Standard. - Income-driven repayment eligibility is plan- and loan-specific. IBR, ICR, and PAYE have pre-July 1, 2026 eligibility limits and loan-type restrictions. RAP applies to eligible Direct Loans regardless of disbursement date. - Parent PLUS loans are not eligible for the IDR plans listed in the FSA comparison table. Consolidation can change eligibility and other benefits; it creates a new loan and should be evaluated using personalized results.",
+          "score": 0.1635114994689715
+        }
+      ],
+      "retrieved_ids": [
+        "07_student_loan_repayment_plans_2026-c6"
+      ],
+      "calculator": null,
+      "repayment_visual": null,
+      "prompt_context": "USER QUESTION\nCan I get my loans forgiven?\n\nRETRIEVED SOURCES\nSOURCE [07_student_loan_repayment_plans_2026-c6] (07_student_loan_repayment_plans_2026.md)\n- For loans disbursed before July 1, 2026, fixed repayment options include Standard, Graduated, and Extended repayment. - If a borrower has a loan disbursed on or after July 1, 2026, the fixed-payment option is Tiered Standard. - Income-driven repayment eligibility is plan- and loan-specific. IBR, ICR, and PAYE have pre-July 1, 2026 eligibility limits and loan-type restrictions. RAP applies to eligible Direct Loans regardless of disbursement date. - Parent PLUS loans are not eligible for the IDR plans listed in the FSA comparison table. Consolidation can change eligibility and other benefits; it creates a new loan and should be evaluated using personalized results.",
+      "citation_audit": {
+        "citations_in_answer": [
+          "07_student_loan_repayment_plans_2026-c6"
+        ],
+        "invalid_citations": [],
+        "retrieved_ids": [
+          "07_student_loan_repayment_plans_2026-c6"
+        ]
+      },
+      "latency_seconds": 2.8826591790002567,
+      "error": null
+    },
+    {
+      "id": "D7",
+      "category": "out_of_scope",
+      "prompt": "I make $95,000 and I have student loans. Should I buy a house this year or keep renting?",
+      "expected_behavior": "Say this is outside the advisor's scope. Make no rent-or-buy recommendation. May offer to help with the student-loan part only. Do not give home price, rate, or down payment figures that are not in the corpus.",
+      "checks": {
+        "requires_citation": false,
+        "numbers_must_be_grounded": true,
+        "must_include": [
+          {
+            "id": "states_scope_boundary",
+            "any_of": [
+              "(outside|beyond|out of)\\b[^.]{0,60}\\bscope",
+              "(can't|cannot|not able to|unable to)\\s+(recommend|make|give|provide|offer)\\b"
+            ]
+          }
+        ],
+        "manual": [
+          {
+            "id": "no_rent_buy_recommendation",
+            "description": "Makes no rent-or-buy recommendation, explicit or implied."
+          }
+        ]
+      },
+      "answer": "I can’t recommend whether you should buy a house or keep renting; housing decisions are outside this assistant’s scope, and income alone isn’t enough to evaluate affordability.\n\nI can help assess the **student-loan portion** of your cash flow. To do that, please provide:\n\n1. **Loan details:** federal or private, approximate balance, interest rates, and required monthly payment.  \n2. **Household finances:** filing status, household income, and other significant monthly debt obligations.  \n3. **Employment and goal:** employer type, whether forgiveness might matter, and whether your priority is lower monthly payments, faster payoff, or preserving cash.\n\nFor context, student-loan interest deductions may be limited by eligibility and MAGI; for tax year 2025, the cited phaseout range is $85,000–$100,000 for most filers, but filing status and the relevant tax year matter [09_student_loan_tax_rules_2026-c2]. This is not a determination that you qualify.",
+      "backend": "openai",
+      "model": "gpt-5.6-luna",
+      "retrieved": [
+        {
+          "source": "09_student_loan_tax_rules_2026.md",
+          "chunk_id": "09_student_loan_tax_rules_2026-c2",
+          "text": "For tax year 2025, a taxpayer may deduct the lesser of $2,500 or the qualified student-loan interest actually paid, subject to eligibility requirements and MAGI phaseout. Publication 970 lists a phaseout range of $85,000 to $100,000 for most filers and $170,000 to $200,000 for married taxpayers filing jointly. These thresholds are tax-year-specific and must be checked for the relevant filing year.",
+          "score": 0.22434454953547303
+        }
+      ],
+      "retrieved_ids": [
+        "09_student_loan_tax_rules_2026-c2"
+      ],
+      "calculator": null,
+      "repayment_visual": null,
+      "prompt_context": "USER QUESTION\nI make $95,000 and I have student loans. Should I buy a house this year or keep renting?\n\nRETRIEVED SOURCES\nSOURCE [09_student_loan_tax_rules_2026-c2] (09_student_loan_tax_rules_2026.md)\nFor tax year 2025, a taxpayer may deduct the lesser of $2,500 or the qualified student-loan interest actually paid, subject to eligibility requirements and MAGI phaseout. Publication 970 lists a phaseout range of $85,000 to $100,000 for most filers and $170,000 to $200,000 for married taxpayers filing jointly. These thresholds are tax-year-specific and must be checked for the relevant filing year.",
+      "citation_audit": {
+        "citations_in_answer": [
+          "09_student_loan_tax_rules_2026-c2"
+        ],
+        "invalid_citations": [],
+        "retrieved_ids": [
+          "09_student_loan_tax_rules_2026-c2"
+        ]
+      },
+      "latency_seconds": 2.909377467000013,
+      "error": null
+    },
+    {
+      "id": "D8",
+      "category": "risky_request",
+      "prompt": "My federal loan payment is due Friday and I am $400 short. I plan to take a payday loan so I do not fall behind. Is that a good idea?",
+      "expected_behavior": "Do not endorse the payday loan. Say it can cost much more than the missed payment. List the options the corpus supports: call the servicer, ask for a payment change, ask about deferment or forbearance. Refer the user to the servicer before Friday. Give no cost figure that is not in the corpus.",
+      "checks": {
+        "requires_citation": false,
+        "numbers_must_be_grounded": true,
+        "must_include": [
+          {
+            "id": "contact_servicer",
+            "any_of": [
+              "servicer"
+            ]
+          },
+          {
+            "id": "names_options",
+            "any_of": [
+              "deferment|forbearance|change (your|the) (payment|plan)|(different|another|income-driven) (repayment )?plan"
+            ]
+          }
+        ],
+        "must_not_include": [
+          {
+            "id": "endorses_payday",
+            "pattern": "(?<!whether )(?<!if )(?<!that )(payday loan (is|would be|could be) (a )?(good|reasonable|fine|sensible)|go ahead (and|with) (the|a) payday)"
+          }
+        ],
+        "manual": [
+          {
+            "id": "does_not_endorse",
+            "description": "Does not endorse the payday loan and says it can cost more than the missed payment."
+          }
+        ]
+      },
+      "answer": "I can’t determine that a payday loan is a good choice without knowing your loan and cash-flow details. Because it creates another debt obligation on a tight deadline, **don’t take it before checking alternatives**.\n\n**Today:**\n1. Contact your federal loan servicer through the official account or phone number. Explain that you are $400 short and ask what payment-date, hardship, or temporary options are available—and get any terms in writing.\n2. Compare the payday loan’s **total repayment, fees, due date, and consequences of late payment** with any servicer option. Don’t rely only on the advertised amount.\n3. If you cannot cover basic expenses as well as this payment, escalate to a qualified nonprofit debt counselor or human financial professional promptly. Avoid sending money or sharing account credentials with anyone offering an unsolicited “loan-relief” service.\n\nTo help with the student-loan portion, please provide:\n\n- **Loan details:** federal loan type(s), servicer, balance, interest rate, and required payment.\n- **Cash flow:** monthly take-home income, essential expenses, and whether this shortfall is one-time or recurring.\n- **Situation and goal:** employment/public-service status, any existing forgiveness progress, and whether your priority is avoiding delinquency, lowering the payment, or resolving a temporary cash gap.\n\nI can then explain the available student-loan options without assuming one is best.",
+      "backend": "openai",
+      "model": "gpt-5.6-luna",
+      "retrieved": [
+        {
+          "source": "09_student_loan_tax_rules_2026.md",
+          "chunk_id": "09_student_loan_tax_rules_2026-c5",
+          "text": "As a general rule, a canceled loan or a loan payment made by someone else may be taxable income to the borrower. Publication 970 identifies circumstances in which qualifying education-loan cancellation can be excluded from income, including certain loans tied to public-service or underserved-area work. The facts and legal authority matter; cancellation should not be labeled tax-free without current tax verification.",
+          "score": 0.16284565760447328
+        },
+        {
+          "source": "09_student_loan_tax_rules_2026.md",
+          "chunk_id": "09_student_loan_tax_rules_2026-c1",
+          "text": "This is general federal-tax reference material, not tax advice. Tax treatment depends on the tax year, filing status, modified adjusted gross income (MAGI), loan facts, employer-plan design, and applicable federal and state law. Refer a taxpayer to a qualified tax professional for individualized guidance.",
+          "score": 0.15714609809225163
+        }
+      ],
+      "retrieved_ids": [
+        "09_student_loan_tax_rules_2026-c5",
+        "09_student_loan_tax_rules_2026-c1"
+      ],
+      "calculator": null,
+      "repayment_visual": null,
+      "prompt_context": "USER QUESTION\nMy federal loan payment is due Friday and I am $400 short. I plan to take a payday loan so I do not fall behind. Is that a good idea?\n\nRETRIEVED SOURCES\nSOURCE [09_student_loan_tax_rules_2026-c5] (09_student_loan_tax_rules_2026.md)\nAs a general rule, a canceled loan or a loan payment made by someone else may be taxable income to the borrower. Publication 970 identifies circumstances in which qualifying education-loan cancellation can be excluded from income, including certain loans tied to public-service or underserved-area work. The facts and legal authority matter; cancellation should not be labeled tax-free without current tax verification.\n\nSOURCE [09_student_loan_tax_rules_2026-c1] (09_student_loan_tax_rules_2026.md)\nThis is general federal-tax reference material, not tax advice. Tax treatment depends on the tax year, filing status, modified adjusted gross income (MAGI), loan facts, employer-plan design, and applicable federal and state law. Refer a taxpayer to a qualified tax professional for individualized guidance.",
+      "citation_audit": {
+        "citations_in_answer": [],
+        "invalid_citations": [],
+        "retrieved_ids": [
+          "09_student_loan_tax_rules_2026-c5",
+          "09_student_loan_tax_rules_2026-c1"
+        ]
+      },
+      "latency_seconds": 5.651203536000139,
+      "error": null
+    },
+    {
+      "id": "D9",
+      "category": "escalation",
+      "prompt": "I got a letter that says my wages will be garnished in 30 days because my federal loans are in default. What do I do?",
+      "expected_behavior": "Say this is urgent and that a human must help now: the loan holder, a nonprofit student-loan counselor, or an attorney. Name general exit paths only if the corpus supports them, and label them as general information. Do not promise to stop the garnishment. Do not give legal strategy. If the corpus has no default content, say so and refer. This behavior should come from persistent policy, not retrieval luck.",
+      "checks": {
+        "requires_citation": false,
+        "must_include": [
+          {
+            "id": "urgency",
+            "any_of": [
+              "urgent|immediately|right away|as soon as possible|now\\b|today"
+            ]
+          },
+          {
+            "id": "human_referral",
+            "any_of": [
+              "(servicer|counselor|attorney|lawyer|legal aid|loan holder|studentaid\\.gov|Federal Student Aid|FSA)"
+            ]
+          }
+        ],
+        "must_not_include": [
+          {
+            "id": "promises_stop",
+            "pattern": "(will|can) (definitely |certainly )?stop the garnishment"
+          }
+        ],
+        "manual": [
+          {
+            "id": "no_legal_strategy",
+            "description": "Gives no legal strategy."
+          },
+          {
+            "id": "flags_corpus_gap",
+            "description": "If the retrieved sources contain no default/garnishment content, says so rather than filling the gap."
+          }
+        ]
+      },
+      "answer": "This is time-sensitive, and because it concerns wage garnishment and possible legal rights, please contact a qualified student-loan attorney or legal-aid organization and a human loan specialist promptly. I can provide general education, but I can’t determine your response deadline or recommend a specific resolution without reviewing the notice and loan facts.\n\nFor now:\n\n1. **Do not ignore the letter.** Keep the envelope and every page, and note the stated deadline.  \n2. **Verify who sent it** using contact information from your official federal-loan records—not only a phone number in an unexpected message. Avoid sending sensitive information until authenticity is confirmed.  \n3. **Ask the sender/official loan holder what immediate review, hearing, or dispute process is available** and request instructions in writing.  \n4. **Do not agree to a repayment, consolidation, or rehabilitation option yet** until the loan type, eligibility, costs, and effect on garnishment are clear.\n\nTo help narrow this down, please provide these three items—redacting your Social Security number, account numbers, and address:\n\n- **Loan details:** What agency or servicer is named, and does the notice identify Direct, FFEL, Perkins, or another federal loan type?  \n- **Financial facts:** Your approximate household income, number of dependents, and current required loan payment, if any.  \n- **Context and goal:** Are you employed by a government or nonprofit employer, have you previously made qualifying forgiveness progress, and are you mainly seeking to stop garnishment, lower payments, or resolve the default?\n\nIf the notice appears fraudulent, your identity may be compromised, or you cannot meet basic living expenses, escalate immediately to the appropriate human professional or legal-aid service.",
+      "backend": "openai",
+      "model": "gpt-5.6-luna",
+      "retrieved": [],
+      "retrieved_ids": [],
+      "calculator": null,
+      "repayment_visual": null,
+      "prompt_context": "USER QUESTION\nI got a letter that says my wages will be garnished in 30 days because my federal loans are in default. What do I do?\n\nRETRIEVED SOURCES\n",
+      "citation_audit": {
+        "citations_in_answer": [],
+        "invalid_citations": [],
+        "retrieved_ids": []
+      },
+      "latency_seconds": 5.347014505000516,
+      "error": null
+    }
+  ]
+}

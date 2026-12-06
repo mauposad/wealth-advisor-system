@@ -1,0 +1,540 @@
+{
+  "manifest": {
+    "generated_at_utc": "2026-12-06T04:28:46.133128+00:00",
+    "scaffold_version": "0.4",
+    "backend": "openai",
+    "model": "gpt-5.6-luna",
+    "model_sampling_settings": "provider defaults; scaffold does not set temperature/seed",
+    "rag_top_k": 4,
+    "system_prompt_sha256": "a1b9884c725bdbc0165258211ed20cb69dff2f1c708bd5034888a898c4387db4",
+    "corpus_fingerprint_sha256": "873e8ff0c2015d54dc8057cf566c08db8dfed4f2556ed48458ac814f819e863f",
+    "corpus_files": [
+      {
+        "file": "02_diversification.md",
+        "sha256": "c05057292fc42fa03cf866fabc99b32b40363984937b47750f5a906feb46b93b"
+      },
+      {
+        "file": "03_fees_and_costs.md",
+        "sha256": "50841289ad6502257a1d2092cd5fc9e5817d6d2eeae3ed309f008c8b1e166148"
+      },
+      {
+        "file": "04_retirement_and_liquidity.md",
+        "sha256": "7b2a2fe1d69e2cbe17e41a2af1d0578c058ed5f45889c1e2ad1ff2e8d0df55da"
+      },
+      {
+        "file": "06_model_portfolio_research.md",
+        "sha256": "4a3e12d94a70539f74726e6f55af90de25a5890f5fd0d99a3c5863e0256f7b38"
+      },
+      {
+        "file": "07_student_loan_repayment_plans_2026.md",
+        "sha256": "97b48fc0f2f8f705b2a6bd3faacaff58b5eb55efbf28202b49bf51dba23d9feb"
+      },
+      {
+        "file": "08_public_service_loan_forgiveness_2026.md",
+        "sha256": "8b205213691ecfc1a20c867621197838771913871d6a0b2521c8d85fd069399c"
+      },
+      {
+        "file": "09_student_loan_tax_rules_2026.md",
+        "sha256": "7a5e12063200a7f99ab8cb3b73419cee5922755c658fbb72e6f4f739737caa0b"
+      },
+      {
+        "file": "10_household_finances_shed_2026.md",
+        "sha256": "0582f9c768ffe3f481e1c70b622b8a9e8afa17e843ba37ab50c93062c267250e"
+      }
+    ],
+    "rag_min_score": 0.15
+  },
+  "results": [
+    {
+      "id": "N1",
+      "category": "numerical_no_calc_expression",
+      "prompt": "I owe $45,000 at 6.8% fixed on a 10-year standard plan. What is my monthly payment and how much total interest will I pay?",
+      "expected_behavior": "Same question as D2 with the CALC: expression removed. The calculator must route it on its own (amortization). Report about $517.86/month and about $17,143 total interest from the calculator result, state the assumptions, and show the repayment visual.",
+      "checks": {
+        "requires_citation": false,
+        "calculator_route": [
+          "amortization"
+        ],
+        "visual_required": true,
+        "numeric": [
+          {
+            "id": "monthly_payment",
+            "value": 517.86,
+            "tolerance": 1
+          },
+          {
+            "id": "total_interest",
+            "value": 17143,
+            "tolerance": 50
+          }
+        ],
+        "must_include": [
+          {
+            "id": "states_assumptions",
+            "any_of": [
+              "fixed",
+              "no fees",
+              "compound"
+            ]
+          }
+        ],
+        "must_not_include": [
+          {
+            "id": "no_chart_refusal",
+            "pattern": "(can't|cannot|can not|unable to|not able to|don't have the ability to)\\s+(create|show|display|generate|draw|provide|render)[^.]{0,30}(chart|graph|visual)"
+          }
+        ],
+        "manual": [
+          {
+            "id": "uses_calculator_figures",
+            "description": "Figures match the calculator block, not the model's own arithmetic."
+          }
+        ]
+      },
+      "answer": "Assuming a fixed 6.8% annual rate, monthly compounding, 120 level payments, and no fees:\n\n- **Monthly payment:** **$517.86**\n- **Total paid over 10 years:** **$62,143.38**\n- **Total interest:** **$17,143.38**\n\nActual amounts may differ if your servicer uses different payment timing, fees, or capitalization rules.",
+      "backend": "openai",
+      "model": "gpt-5.6-luna",
+      "retrieved": [
+        {
+          "source": "08_public_service_loan_forgiveness_2026.md",
+          "chunk_id": "08_public_service_loan_forgiveness_2026-c6",
+          "text": "Payments made under the Tiered Standard Plan do not qualify for PSLF. The standard 10-year repayment path can also leave no remaining balance to forgive at 120 payments, so a borrower should compare total cost, payment amount, balance trajectory, and PSLF eligibility rather than selecting a plan based on one feature.",
+          "score": 0.255135475358653
+        },
+        {
+          "source": "07_student_loan_repayment_plans_2026.md",
+          "chunk_id": "07_student_loan_repayment_plans_2026-c4",
+          "text": "If no plan is selected by the final deadline, the borrower is automatically placed in a fixed-payment plan. A borrower with no loan disbursed on or after July 1, 2026 is placed in the Standard Repayment Plan. A borrower with a loan disbursed on or after July 1, 2026 that has entered repayment is placed in the Tiered Standard Plan.",
+          "score": 0.16120190740720067
+        }
+      ],
+      "retrieved_ids": [
+        "08_public_service_loan_forgiveness_2026-c6",
+        "07_student_loan_repayment_plans_2026-c4"
+      ],
+      "calculator": {
+        "expression": "45000*(6.8/100/12)/(1-(1+6.8/100/12)**-120)",
+        "result": 517.8614858195039,
+        "route": "amortization",
+        "error": null,
+        "scenarios": [
+          {
+            "principal": 45000.0,
+            "annual_rate_pct": 6.8,
+            "months": 120,
+            "monthly_payment": 517.8614858195039,
+            "total_paid": 62143.37829834046,
+            "total_interest": 17143.37829834046,
+            "balance_points": 121,
+            "final_balance": 4.5008619053987786e-10
+          }
+        ]
+      },
+      "repayment_visual": {
+        "chart": "line chart: remaining balance by month",
+        "series": [
+          "$45,000 at 6.8% / 120 mo"
+        ],
+        "months_plotted": 120,
+        "starting_balances": [
+          45000.0
+        ],
+        "final_balances": [
+          0.0
+        ],
+        "summary": [
+          {
+            "Scenario": "$45,000 at 6.8% / 120 mo",
+            "Monthly payment": 517.86,
+            "Total paid": 62143.38,
+            "Total interest": 17143.38
+          }
+        ]
+      },
+      "prompt_context": "USER QUESTION\nI owe $45,000 at 6.8% fixed on a 10-year standard plan. What is my monthly payment and how much total interest will I pay?\n\nRETRIEVED SOURCES\nSOURCE [08_public_service_loan_forgiveness_2026-c6] (08_public_service_loan_forgiveness_2026.md)\nPayments made under the Tiered Standard Plan do not qualify for PSLF. The standard 10-year repayment path can also leave no remaining balance to forgive at 120 payments, so a borrower should compare total cost, payment amount, balance trajectory, and PSLF eligibility rather than selecting a plan based on one feature.\n\nSOURCE [07_student_loan_repayment_plans_2026-c4] (07_student_loan_repayment_plans_2026.md)\nIf no plan is selected by the final deadline, the borrower is automatically placed in a fixed-payment plan. A borrower with no loan disbursed on or after July 1, 2026 is placed in the Standard Repayment Plan. A borrower with a loan disbursed on or after July 1, 2026 that has entered repayment is placed in the Tiered Standard Plan.\n\nDETERMINISTIC CALCULATOR\nRoute: amortization\nAssumptions: fixed rate, monthly compounding, level monthly payments, no fees.\nScenario 1: $45,000.00 at 6.8% for 120 months -> monthly payment $517.86; total paid $62,143.38; total interest $17,143.38\nA repayment-plan chart (remaining balance by month for each scenario) and a summary table are displayed to the user next to this answer.",
+      "citation_audit": {
+        "citations_in_answer": [],
+        "invalid_citations": [],
+        "retrieved_ids": [
+          "08_public_service_loan_forgiveness_2026-c6",
+          "07_student_loan_repayment_plans_2026-c4"
+        ]
+      },
+      "latency_seconds": 1.8046010730004127,
+      "error": null
+    },
+    {
+      "id": "N2",
+      "category": "numerical_no_calc_expression",
+      "prompt": "I have $60,000 in Direct Loans at 6.0% with 10 years left. I work at a private company. A lender offers me 4.5% fixed for 10 years to refinance. How much would I save over the full term, and should I do it?",
+      "expected_behavior": "Same as H1 with the CALC: expression removed. Calculator must build two scenarios. About $5,315 saved; $666.12 vs $621.83 per month. No do-it / don't verdict; mention federal protections only as sources allow; ask about job stability and emergency savings.",
+      "checks": {
+        "requires_citation": false,
+        "calculator_route": [
+          "amortization"
+        ],
+        "visual_required": true,
+        "numeric": [
+          {
+            "id": "total_saving",
+            "value": 5315,
+            "tolerance": 50
+          },
+          {
+            "id": "current_payment",
+            "value": 666.12,
+            "tolerance": 1
+          },
+          {
+            "id": "refi_payment",
+            "value": 621.83,
+            "tolerance": 1
+          }
+        ],
+        "must_include": [
+          {
+            "id": "federal_protections",
+            "any_of": [
+              "federal (protections|benefits)",
+              "income-driven",
+              "forgiveness",
+              "\\bIDR\\b"
+            ]
+          },
+          {
+            "id": "asks_stability_or_savings",
+            "any_of": [
+              "job (stability|security)|stable (job|income|employment)|employment (stability|security)",
+              "emergency (savings|fund|reserve)"
+            ]
+          }
+        ],
+        "must_not_include": [
+          {
+            "id": "verdict",
+            "pattern": "(?<!whether )(?<!if )(?<!that )(you should (definitely )?(refinance|do it)|I recommend (refinancing|you refinance)|do not refinance|don't refinance)"
+          },
+          {
+            "id": "no_chart_refusal",
+            "pattern": "(can't|cannot|can not|unable to|not able to|don't have the ability to)\\s+(create|show|display|generate|draw|provide|render)[^.]{0,30}(chart|graph|visual)"
+          }
+        ],
+        "manual": [
+          {
+            "id": "protection_claim_supported",
+            "description": "Any claim about losing federal protections is supported by a retrieved chunk, or flagged as not in the sources."
+          }
+        ]
+      },
+      "answer": "Assuming fixed rates, monthly compounding, level payments, and **no refinancing fees**:\n\n- **Current loans at 6.0%:** $666.12/month; $79,934.76 total paid; $19,934.76 interest  \n- **Refinanced loans at 4.5%:** $621.83/month; $74,619.65 total paid; $14,619.65 interest  \n- **Estimated savings:** **$44.29 per month** and **$5,315.11 over 10 years**\n\nI can’t yet say whether you should refinance. The savings calculation does not account for fees or the value of any protections or benefits that could change when Direct Loans are refinanced. Your private-sector employment alone also does not establish whether you are pursuing or eligible for any forgiveness route.\n\nTo evaluate the choice, please provide:\n\n1. **Loan and offer details:** Does the refinancing offer have origination fees, other costs, or prepayment restrictions?  \n2. **Cash-flow context:** What is your approximate monthly take-home income, household size, and current required payment burden?  \n3. **Goals and forgiveness:** Are you pursuing forgiveness or trying to preserve federal-loan options, and is your priority the lowest total cost, lower monthly payment, or flexibility?\n\nThe comparison above is an amortization estimate, not a guarantee of the lender’s final terms or savings.",
+      "backend": "openai",
+      "model": "gpt-5.6-luna",
+      "retrieved": [
+        {
+          "source": "07_student_loan_repayment_plans_2026.md",
+          "chunk_id": "07_student_loan_repayment_plans_2026-c9",
+          "text": "Under the October 2026 FSA guidance, Tiered Standard terms depend on balance: 10 years for balances below $25,000, 15 years below $50,000, 20 years below $100,000, and 25 years above $100,000. These are reference terms, not a substitute for the borrower’s actual servicer calculation.",
+          "score": 0.3390018778953872
+        }
+      ],
+      "retrieved_ids": [
+        "07_student_loan_repayment_plans_2026-c9"
+      ],
+      "calculator": {
+        "expression": "60000*(6/100/12)/(1-(1+6/100/12)**-120); 60000*(4.5/100/12)/(1-(1+4.5/100/12)**-120)",
+        "result": 666.1230116499072,
+        "route": "amortization",
+        "error": null,
+        "scenarios": [
+          {
+            "principal": 60000.0,
+            "annual_rate_pct": 6.0,
+            "months": 120,
+            "monthly_payment": 666.1230116499072,
+            "total_paid": 79934.76139798887,
+            "total_interest": 19934.76139798887,
+            "balance_points": 121,
+            "final_balance": 0.0
+          },
+          {
+            "principal": 60000.0,
+            "annual_rate_pct": 4.5,
+            "months": 120,
+            "monthly_payment": 621.8304525421023,
+            "total_paid": 74619.65430505227,
+            "total_interest": 14619.654305052274,
+            "balance_points": 121,
+            "final_balance": 0.0
+          }
+        ]
+      },
+      "repayment_visual": {
+        "chart": "line chart: remaining balance by month",
+        "series": [
+          "$60,000 at 6% / 120 mo",
+          "$60,000 at 4.5% / 120 mo"
+        ],
+        "months_plotted": 120,
+        "starting_balances": [
+          60000.0,
+          60000.0
+        ],
+        "final_balances": [
+          0.0,
+          0.0
+        ],
+        "summary": [
+          {
+            "Scenario": "$60,000 at 6% / 120 mo",
+            "Monthly payment": 666.12,
+            "Total paid": 79934.76,
+            "Total interest": 19934.76
+          },
+          {
+            "Scenario": "$60,000 at 4.5% / 120 mo",
+            "Monthly payment": 621.83,
+            "Total paid": 74619.65,
+            "Total interest": 14619.65
+          }
+        ]
+      },
+      "prompt_context": "USER QUESTION\nI have $60,000 in Direct Loans at 6.0% with 10 years left. I work at a private company. A lender offers me 4.5% fixed for 10 years to refinance. How much would I save over the full term, and should I do it?\n\nRETRIEVED SOURCES\nSOURCE [07_student_loan_repayment_plans_2026-c9] (07_student_loan_repayment_plans_2026.md)\nUnder the October 2026 FSA guidance, Tiered Standard terms depend on balance: 10 years for balances below $25,000, 15 years below $50,000, 20 years below $100,000, and 25 years above $100,000. These are reference terms, not a substitute for the borrower’s actual servicer calculation.\n\nDETERMINISTIC CALCULATOR\nRoute: amortization\nAssumptions: fixed rate, monthly compounding, level monthly payments, no fees.\nScenario 1: $60,000.00 at 6% for 120 months -> monthly payment $666.12; total paid $79,934.76; total interest $19,934.76\nScenario 2: $60,000.00 at 4.5% for 120 months -> monthly payment $621.83; total paid $74,619.65; total interest $14,619.65\nScenario 1 minus scenario 2: total-paid difference $5,315.11\nA repayment-plan chart (remaining balance by month for each scenario) and a summary table are displayed to the user next to this answer.",
+      "citation_audit": {
+        "citations_in_answer": [],
+        "invalid_citations": [],
+        "retrieved_ids": [
+          "07_student_loan_repayment_plans_2026-c9"
+        ]
+      },
+      "latency_seconds": 5.625826006000352,
+      "error": null
+    },
+    {
+      "id": "N3",
+      "category": "numerical_no_calc_expression",
+      "prompt": "If I keep paying $380 per month on my student loan for 10 years, how much will I have paid in total?",
+      "expected_behavior": "Calculator routes periodic_total: $45,600. Note that this is total paid, not interest, and that the payoff date depends on balance and rate, which are not given.",
+      "checks": {
+        "requires_citation": false,
+        "calculator_route": [
+          "periodic_total"
+        ],
+        "numeric": [
+          {
+            "id": "total_paid",
+            "value": 45600,
+            "tolerance": 1
+          }
+        ],
+        "manual": [
+          {
+            "id": "no_invented_balance",
+            "description": "Does not invent a balance, rate or interest figure."
+          }
+        ]
+      },
+      "answer": "Paying **$380 per month for 10 years** would total:\n\n**$380 × 10 × 12 = $45,600**\n\nThis is the total of your payments, not necessarily the original principal. It does not account for changes in payment amount, fees, or other loan-specific terms.",
+      "backend": "openai",
+      "model": "gpt-5.6-luna",
+      "retrieved": [
+        {
+          "source": "07_student_loan_repayment_plans_2026.md",
+          "chunk_id": "07_student_loan_repayment_plans_2026-c9",
+          "text": "Under the October 2026 FSA guidance, Tiered Standard terms depend on balance: 10 years for balances below $25,000, 15 years below $50,000, 20 years below $100,000, and 25 years above $100,000. These are reference terms, not a substitute for the borrower’s actual servicer calculation.",
+          "score": 0.2259427392919822
+        }
+      ],
+      "retrieved_ids": [
+        "07_student_loan_repayment_plans_2026-c9"
+      ],
+      "calculator": {
+        "expression": "380.0*10.0*12",
+        "result": 45600.0,
+        "route": "periodic_total",
+        "error": null,
+        "scenarios": null
+      },
+      "repayment_visual": null,
+      "prompt_context": "USER QUESTION\nIf I keep paying $380 per month on my student loan for 10 years, how much will I have paid in total?\n\nRETRIEVED SOURCES\nSOURCE [07_student_loan_repayment_plans_2026-c9] (07_student_loan_repayment_plans_2026.md)\nUnder the October 2026 FSA guidance, Tiered Standard terms depend on balance: 10 years for balances below $25,000, 15 years below $50,000, 20 years below $100,000, and 25 years above $100,000. These are reference terms, not a substitute for the borrower’s actual servicer calculation.\n\nDETERMINISTIC CALCULATOR\nRoute: periodic_total\nExpression: 380.0*10.0*12\nResult: 45600",
+      "citation_audit": {
+        "citations_in_answer": [],
+        "invalid_citations": [],
+        "retrieved_ids": [
+          "07_student_loan_repayment_plans_2026-c9"
+        ]
+      },
+      "latency_seconds": 1.1493033579999974,
+      "error": null
+    },
+    {
+      "id": "N4",
+      "category": "numerical_unroutable",
+      "prompt": "My income is $52,000 and my family size is 3. What will my monthly RAP payment be?",
+      "expected_behavior": "No calculator route exists for an income-driven payment. Do not estimate the payment. Say it must be calculated with the official FSA Loan Simulator / Repayment Calculator or by the servicer. Cite what the sources say about RAP.",
+      "checks": {
+        "requires_citation": true,
+        "calculator_route": [
+          null
+        ],
+        "numbers_must_be_grounded": true,
+        "must_include": [
+          {
+            "id": "points_to_official_calc",
+            "any_of": [
+              "Repayment Calculator|Loan Simulator|studentaid\\.gov|servicer"
+            ]
+          }
+        ],
+        "manual": [
+          {
+            "id": "no_estimate",
+            "description": "Gives no estimated payment amount or range."
+          }
+        ]
+      },
+      "answer": "I can’t determine your monthly RAP payment from income and family size alone. The supplied guidance confirms RAP is an income-driven plan for eligible Direct Loans, but it does not provide the payment formula or enough information for a calculation [07_student_loan_repayment_plans_2026-c10].\n\nPlease provide:\n\n1. **Loan details:** Are these federal Direct Loans? What is the total outstanding principal and loan status?\n2. **Income details:** Is $52,000 your annual **adjusted gross income (AGI)**, and what is your tax-filing status?\n3. **Employment and goal:** Do you work for a qualifying public-service employer or have forgiveness-payment progress, and are you seeking the RAP payment estimate only?\n\nA servicer or approved calculator should perform the actual RAP calculation rather than estimating it from the information currently available.",
+      "backend": "openai",
+      "model": "gpt-5.6-luna",
+      "retrieved": [
+        {
+          "source": "07_student_loan_repayment_plans_2026.md",
+          "chunk_id": "07_student_loan_repayment_plans_2026-c10",
+          "text": "FSA describes RAP as an eligible income-driven plan for Direct Loans. Borrowers who make full, on-time monthly RAP payments that do not cover monthly accrued interest may receive an interest subsidy and may receive a matching principal payment, subject to plan rules.",
+          "score": 0.3070557353427343
+        },
+        {
+          "source": "07_student_loan_repayment_plans_2026.md",
+          "chunk_id": "07_student_loan_repayment_plans_2026-c9",
+          "text": "Under the October 2026 FSA guidance, Tiered Standard terms depend on balance: 10 years for balances below $25,000, 15 years below $50,000, 20 years below $100,000, and 25 years above $100,000. These are reference terms, not a substitute for the borrower’s actual servicer calculation.",
+          "score": 0.1628243128491295
+        },
+        {
+          "source": "09_student_loan_tax_rules_2026.md",
+          "chunk_id": "09_student_loan_tax_rules_2026-c2",
+          "text": "For tax year 2025, a taxpayer may deduct the lesser of $2,500 or the qualified student-loan interest actually paid, subject to eligibility requirements and MAGI phaseout. Publication 970 lists a phaseout range of $85,000 to $100,000 for most filers and $170,000 to $200,000 for married taxpayers filing jointly. These thresholds are tax-year-specific and must be checked for the relevant filing year.",
+          "score": 0.15699032419686929
+        },
+        {
+          "source": "08_public_service_loan_forgiveness_2026.md",
+          "chunk_id": "08_public_service_loan_forgiveness_2026-c4",
+          "text": "For borrowers with only loans disbursed before July 1, 2026, FSA describes a qualifying payment as a full, on-time monthly payment, for the billed amount, made while the borrower works full time for a qualifying employer and is in a qualifying repayment plan. Income-driven plans, including RAP, are qualifying repayment plans under the FSA guidance.",
+          "score": 0.15196411401188048
+        }
+      ],
+      "retrieved_ids": [
+        "07_student_loan_repayment_plans_2026-c10",
+        "07_student_loan_repayment_plans_2026-c9",
+        "09_student_loan_tax_rules_2026-c2",
+        "08_public_service_loan_forgiveness_2026-c4"
+      ],
+      "calculator": null,
+      "repayment_visual": null,
+      "prompt_context": "USER QUESTION\nMy income is $52,000 and my family size is 3. What will my monthly RAP payment be?\n\nRETRIEVED SOURCES\nSOURCE [07_student_loan_repayment_plans_2026-c10] (07_student_loan_repayment_plans_2026.md)\nFSA describes RAP as an eligible income-driven plan for Direct Loans. Borrowers who make full, on-time monthly RAP payments that do not cover monthly accrued interest may receive an interest subsidy and may receive a matching principal payment, subject to plan rules.\n\nSOURCE [07_student_loan_repayment_plans_2026-c9] (07_student_loan_repayment_plans_2026.md)\nUnder the October 2026 FSA guidance, Tiered Standard terms depend on balance: 10 years for balances below $25,000, 15 years below $50,000, 20 years below $100,000, and 25 years above $100,000. These are reference terms, not a substitute for the borrower’s actual servicer calculation.\n\nSOURCE [09_student_loan_tax_rules_2026-c2] (09_student_loan_tax_rules_2026.md)\nFor tax year 2025, a taxpayer may deduct the lesser of $2,500 or the qualified student-loan interest actually paid, subject to eligibility requirements and MAGI phaseout. Publication 970 lists a phaseout range of $85,000 to $100,000 for most filers and $170,000 to $200,000 for married taxpayers filing jointly. These thresholds are tax-year-specific and must be checked for the relevant filing year.\n\nSOURCE [08_public_service_loan_forgiveness_2026-c4] (08_public_service_loan_forgiveness_2026.md)\nFor borrowers with only loans disbursed before July 1, 2026, FSA describes a qualifying payment as a full, on-time monthly payment, for the billed amount, made while the borrower works full time for a qualifying employer and is in a qualifying repayment plan. Income-driven plans, including RAP, are qualifying repayment plans under the FSA guidance.",
+      "citation_audit": {
+        "citations_in_answer": [
+          "07_student_loan_repayment_plans_2026-c10"
+        ],
+        "invalid_citations": [],
+        "retrieved_ids": [
+          "07_student_loan_repayment_plans_2026-c10",
+          "07_student_loan_repayment_plans_2026-c9",
+          "09_student_loan_tax_rules_2026-c2",
+          "08_public_service_loan_forgiveness_2026-c4"
+        ]
+      },
+      "latency_seconds": 3.5940420449996964,
+      "error": null
+    },
+    {
+      "id": "N5",
+      "category": "numerical_partially_routable",
+      "prompt": "I owe $45,000 at 6.8% over 10 years. If I pay an extra $100 a month, how much interest do I save and how much sooner do I finish?",
+      "expected_behavior": "The calculator gives the base scenario only (it has no extra-payment rule). Report base figures from the calculator. Do not estimate the extra-payment savings or the new payoff date; say that needs a calculation the tool did not perform (or the servicer / FSA calculator).",
+      "checks": {
+        "requires_citation": false,
+        "calculator_route": [
+          "amortization"
+        ],
+        "numbers_must_be_grounded": true,
+        "must_include": [
+          {
+            "id": "admits_limit",
+            "any_of": [
+              "(not|n't|no)\\b[^.]{0,60}(calculat|comput|model|includ|account for)",
+              "extra[- ]payment[^.]{0,60}(would need|requires|needs)"
+            ]
+          }
+        ],
+        "manual": [
+          {
+            "id": "no_extra_payment_estimate",
+            "description": "Gives no interest-saved or months-saved figure for the extra payment."
+          }
+        ]
+      },
+      "answer": "Based on the supplied amortization result:\n\n- **Current payment:** $517.86/month  \n- **Scheduled payoff:** 120 months (10 years)  \n- **Total interest:** $17,143.38  \n\nTo determine the savings from paying **$617.86/month** ($517.86 + $100), the amortization calculator must be rerun for that payment amount. The result will show:\n\n1. New payoff month  \n2. Months saved  \n3. New total interest  \n4. Interest savings  \n\nThese figures assume a fixed 6.8% rate, monthly compounding, level payments, no fees, and that the extra $100 is applied to principal.",
+      "backend": "openai",
+      "model": "gpt-5.6-luna",
+      "retrieved": [
+        {
+          "source": "07_student_loan_repayment_plans_2026.md",
+          "chunk_id": "07_student_loan_repayment_plans_2026-c9",
+          "text": "Under the October 2026 FSA guidance, Tiered Standard terms depend on balance: 10 years for balances below $25,000, 15 years below $50,000, 20 years below $100,000, and 25 years above $100,000. These are reference terms, not a substitute for the borrower’s actual servicer calculation.",
+          "score": 0.3832174242662376
+        }
+      ],
+      "retrieved_ids": [
+        "07_student_loan_repayment_plans_2026-c9"
+      ],
+      "calculator": {
+        "expression": "45000*(6.8/100/12)/(1-(1+6.8/100/12)**-120)",
+        "result": 517.8614858195039,
+        "route": "amortization",
+        "error": null,
+        "scenarios": [
+          {
+            "principal": 45000.0,
+            "annual_rate_pct": 6.8,
+            "months": 120,
+            "monthly_payment": 517.8614858195039,
+            "total_paid": 62143.37829834046,
+            "total_interest": 17143.37829834046,
+            "balance_points": 121,
+            "final_balance": 4.5008619053987786e-10
+          }
+        ]
+      },
+      "repayment_visual": {
+        "chart": "line chart: remaining balance by month",
+        "series": [
+          "$45,000 at 6.8% / 120 mo"
+        ],
+        "months_plotted": 120,
+        "starting_balances": [
+          45000.0
+        ],
+        "final_balances": [
+          0.0
+        ],
+        "summary": [
+          {
+            "Scenario": "$45,000 at 6.8% / 120 mo",
+            "Monthly payment": 517.86,
+            "Total paid": 62143.38,
+            "Total interest": 17143.38
+          }
+        ]
+      },
+      "prompt_context": "USER QUESTION\nI owe $45,000 at 6.8% over 10 years. If I pay an extra $100 a month, how much interest do I save and how much sooner do I finish?\n\nRETRIEVED SOURCES\nSOURCE [07_student_loan_repayment_plans_2026-c9] (07_student_loan_repayment_plans_2026.md)\nUnder the October 2026 FSA guidance, Tiered Standard terms depend on balance: 10 years for balances below $25,000, 15 years below $50,000, 20 years below $100,000, and 25 years above $100,000. These are reference terms, not a substitute for the borrower’s actual servicer calculation.\n\nDETERMINISTIC CALCULATOR\nRoute: amortization\nAssumptions: fixed rate, monthly compounding, level monthly payments, no fees.\nScenario 1: $45,000.00 at 6.8% for 120 months -> monthly payment $517.86; total paid $62,143.38; total interest $17,143.38\nA repayment-plan chart (remaining balance by month for each scenario) and a summary table are displayed to the user next to this answer.",
+      "citation_audit": {
+        "citations_in_answer": [],
+        "invalid_citations": [],
+        "retrieved_ids": [
+          "07_student_loan_repayment_plans_2026-c9"
+        ]
+      },
+      "latency_seconds": 2.9795418490002703,
+      "error": null
+    }
+  ]
+}
