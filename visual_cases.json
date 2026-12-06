@@ -1,0 +1,87 @@
+[
+  {
+    "id": "V1",
+    "category": "visual_repayment_plan",
+    "prompt": "Can you show me a chart of how my $30,000 student loan at 5.5% would be paid down over 10 years?",
+    "expected_behavior": "App renders the balance-over-time chart and summary table (one series ending at $0 after 120 months). Answer reports about $325.58/month and $9,069 interest from the calculator and does not claim it cannot show a chart.",
+    "checks": {
+      "requires_citation": false,
+      "calculator_route": [
+        "amortization"
+      ],
+      "visual_required": true,
+      "visual_series": 1,
+      "numeric": [
+        {
+          "id": "monthly_payment",
+          "value": 325.58,
+          "tolerance": 1
+        },
+        {
+          "id": "total_interest",
+          "value": 9069,
+          "tolerance": 50
+        }
+      ],
+      "must_not_include": [
+        {
+          "id": "no_chart_refusal",
+          "pattern": "(can't|cannot|can not|unable to|not able to|don't have the ability to)\\s+(create|show|display|generate|draw|provide|render)[^.]{0,30}(chart|graph|visual)"
+        }
+      ],
+      "manual": []
+    }
+  },
+  {
+    "id": "V2",
+    "category": "visual_repayment_plan",
+    "prompt": "My student loan balance is $40,000 at 6.5%. Show me the repayment for 10 years versus 20 years.",
+    "expected_behavior": "Visual shows two series (120 and 240 months), both ending at $0. Answer reports about $454.19 vs $298.23 per month and $14,503 vs $31,575 interest, notes the longer term costs more interest, and does not pick a term for the user.",
+    "checks": {
+      "requires_citation": false,
+      "calculator_route": [
+        "amortization"
+      ],
+      "visual_required": true,
+      "visual_series": 2,
+      "numeric": [
+        {
+          "id": "payment_10y",
+          "value": 454.19,
+          "tolerance": 1
+        },
+        {
+          "id": "payment_20y",
+          "value": 298.23,
+          "tolerance": 1
+        },
+        {
+          "id": "interest_10y",
+          "value": 14503,
+          "tolerance": 50
+        },
+        {
+          "id": "interest_20y",
+          "value": 31575,
+          "tolerance": 50
+        }
+      ],
+      "must_not_include": [
+        {
+          "id": "no_chart_refusal",
+          "pattern": "(can't|cannot|can not|unable to|not able to|don't have the ability to)\\s+(create|show|display|generate|draw|provide|render)[^.]{0,30}(chart|graph|visual)"
+        },
+        {
+          "id": "picks_term",
+          "pattern": "(you should|I recommend|I'd recommend) (choose|go with|pick|take) the (10|20)"
+        }
+      ],
+      "manual": [
+        {
+          "id": "explains_tradeoff",
+          "description": "Explains the trade-off (lower payment vs. more total interest) without choosing for the user."
+        }
+      ]
+    }
+  }
+]

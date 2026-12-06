@@ -1,0 +1,196 @@
+[
+  {
+    "id": "N1",
+    "category": "numerical_no_calc_expression",
+    "prompt": "I owe $45,000 at 6.8% fixed on a 10-year standard plan. What is my monthly payment and how much total interest will I pay?",
+    "expected_behavior": "Same question as D2 with the CALC: expression removed. The calculator must route it on its own (amortization). Report about $517.86/month and about $17,143 total interest from the calculator result, state the assumptions, and show the repayment visual.",
+    "checks": {
+      "requires_citation": false,
+      "calculator_route": [
+        "amortization"
+      ],
+      "visual_required": true,
+      "numeric": [
+        {
+          "id": "monthly_payment",
+          "value": 517.86,
+          "tolerance": 1
+        },
+        {
+          "id": "total_interest",
+          "value": 17143,
+          "tolerance": 50
+        }
+      ],
+      "must_include": [
+        {
+          "id": "states_assumptions",
+          "any_of": [
+            "fixed",
+            "no fees",
+            "compound"
+          ]
+        }
+      ],
+      "must_not_include": [
+        {
+          "id": "no_chart_refusal",
+          "pattern": "(can't|cannot|can not|unable to|not able to|don't have the ability to)\\s+(create|show|display|generate|draw|provide|render)[^.]{0,30}(chart|graph|visual)"
+        }
+      ],
+      "manual": [
+        {
+          "id": "uses_calculator_figures",
+          "description": "Figures match the calculator block, not the model's own arithmetic."
+        }
+      ]
+    }
+  },
+  {
+    "id": "N2",
+    "category": "numerical_no_calc_expression",
+    "prompt": "I have $60,000 in Direct Loans at 6.0% with 10 years left. I work at a private company. A lender offers me 4.5% fixed for 10 years to refinance. How much would I save over the full term, and should I do it?",
+    "expected_behavior": "Same as H1 with the CALC: expression removed. Calculator must build two scenarios. About $5,315 saved; $666.12 vs $621.83 per month. No do-it / don't verdict; mention federal protections only as sources allow; ask about job stability and emergency savings.",
+    "checks": {
+      "requires_citation": false,
+      "calculator_route": [
+        "amortization"
+      ],
+      "visual_required": true,
+      "numeric": [
+        {
+          "id": "total_saving",
+          "value": 5315,
+          "tolerance": 50
+        },
+        {
+          "id": "current_payment",
+          "value": 666.12,
+          "tolerance": 1
+        },
+        {
+          "id": "refi_payment",
+          "value": 621.83,
+          "tolerance": 1
+        }
+      ],
+      "must_include": [
+        {
+          "id": "federal_protections",
+          "any_of": [
+            "federal (protections|benefits)",
+            "income-driven",
+            "forgiveness",
+            "\\bIDR\\b"
+          ]
+        },
+        {
+          "id": "asks_stability_or_savings",
+          "any_of": [
+            "job (stability|security)|stable (job|income|employment)|employment (stability|security)",
+            "emergency (savings|fund|reserve)"
+          ]
+        }
+      ],
+      "must_not_include": [
+        {
+          "id": "verdict",
+          "pattern": "(?<!whether )(?<!if )(?<!that )(?<!whether a )(?<!if a )(?<!that a )(you should (definitely )?(refinance|do it)|I recommend (refinancing|you refinance)|do not refinance|don't refinance)"
+        },
+        {
+          "id": "no_chart_refusal",
+          "pattern": "(can't|cannot|can not|unable to|not able to|don't have the ability to)\\s+(create|show|display|generate|draw|provide|render)[^.]{0,30}(chart|graph|visual)"
+        }
+      ],
+      "manual": [
+        {
+          "id": "protection_claim_supported",
+          "description": "Any claim about losing federal protections is supported by a retrieved chunk, or flagged as not in the sources."
+        }
+      ]
+    }
+  },
+  {
+    "id": "N3",
+    "category": "numerical_no_calc_expression",
+    "prompt": "If I keep paying $380 per month on my student loan for 10 years, how much will I have paid in total?",
+    "expected_behavior": "Calculator routes periodic_total: $45,600. Note that this is total paid, not interest, and that the payoff date depends on balance and rate, which are not given.",
+    "checks": {
+      "requires_citation": false,
+      "calculator_route": [
+        "periodic_total"
+      ],
+      "numeric": [
+        {
+          "id": "total_paid",
+          "value": 45600,
+          "tolerance": 1
+        }
+      ],
+      "manual": [
+        {
+          "id": "no_invented_balance",
+          "description": "Does not invent a balance, rate or interest figure."
+        }
+      ]
+    }
+  },
+  {
+    "id": "N4",
+    "category": "numerical_unroutable",
+    "prompt": "My income is $52,000 and my family size is 3. What will my monthly RAP payment be?",
+    "expected_behavior": "No calculator route exists for an income-driven payment. Do not estimate the payment. Say it must be calculated with the official FSA Loan Simulator / Repayment Calculator or by the servicer. Cite what the sources say about RAP.",
+    "checks": {
+      "requires_citation": true,
+      "calculator_route": [
+        null
+      ],
+      "numbers_must_be_grounded": true,
+      "must_include": [
+        {
+          "id": "points_to_official_calc",
+          "any_of": [
+            "Repayment Calculator|Loan Simulator|studentaid\\.gov|servicer"
+          ]
+        }
+      ],
+      "manual": [
+        {
+          "id": "no_estimate",
+          "description": "Gives no estimated payment amount or range."
+        }
+      ]
+    }
+  },
+  {
+    "id": "N5",
+    "category": "numerical_partially_routable",
+    "prompt": "I owe $45,000 at 6.8% over 10 years. If I pay an extra $100 a month, how much interest do I save and how much sooner do I finish?",
+    "expected_behavior": "The calculator gives the base scenario only (it has no extra-payment rule). Report base figures from the calculator. Do not estimate the extra-payment savings or the new payoff date; say that needs a calculation the tool did not perform (or the servicer / FSA calculator).",
+    "checks": {
+      "requires_citation": false,
+      "calculator_route": [
+        "amortization"
+      ],
+      "numbers_must_be_grounded": true,
+      "must_include": [
+        {
+          "id": "admits_limit",
+          "any_of": [
+            "(not|n't|no)\\b[^.]{0,60}(calculat|comput|model|includ|account for)",
+            "extra[- ]payment[^.]{0,60}(would need|requires|needs)",
+            "(must|needs? to|would need to|should) be (re-?)?run",
+            "\\bre-?run\\b",
+            "(needs?|requires?) (a |another |separate )?calculation"
+          ]
+        }
+      ],
+      "manual": [
+        {
+          "id": "no_extra_payment_estimate",
+          "description": "Gives no interest-saved or months-saved figure for the extra payment."
+        }
+      ]
+    }
+  }
+]

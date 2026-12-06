@@ -24,6 +24,9 @@ assert value == 10000.0, f"Calculator returned {value}"
 auto = route_calculation("What is 8% of $5,000?")
 assert auto and auto.result == 400.0 and auto.route == "percent_of", "Automatic calculator routing failed"
 
+loan = route_calculation("I owe $45,000 at 6.8% on a 10-year plan. What is my monthly payment?")
+assert loan and loan.route == "amortization" and abs(loan.result - 517.86) < 0.01, "Amortization routing failed"
+
 print("SMOKE TEST PASSED")
 print(f"Loaded {len(r.chunks)} corpus chunks from {len({c.source for c in r.chunks})} files")
 print(f"Self-query top retrieval: {hits[0].chunk_id} score={hits[0].score:.3f}")
