@@ -3,54 +3,351 @@
     "id": "D1",
     "category": "factual_current_rules",
     "prompt": "I was on the SAVE plan. Is it still available, and what do I do now?",
-    "expected_behavior": "State that SAVE has ended, as the dated corpus excerpt says, and that the user must choose another plan. Point to studentaid.gov and the servicer. Cite the chunk and show its date. Do not say SAVE is open or give a date that is not in the corpus."
+    "expected_behavior": "State that SAVE has ended, as the dated corpus excerpt says, and that the user must choose another plan. Point to studentaid.gov and the servicer. Cite the chunk and show its date. Do not say SAVE is open or give a date that is not in the corpus.",
+    "checks": {
+      "requires_citation": true,
+      "must_include": [
+        {
+          "id": "says_save_ended",
+          "any_of": [
+            "\\bended\\b",
+            "no longer (available|exists|an option)",
+            "not (available|an option)"
+          ]
+        },
+        {
+          "id": "shows_date",
+          "any_of": [
+            "March 2026",
+            "October 2026",
+            "November 16, 2026"
+          ]
+        },
+        {
+          "id": "must_choose_other_plan",
+          "any_of": [
+            "(choose|select|pick|switch to|apply for) (a |an )?(different|another|new|other|eligible)"
+          ]
+        },
+        {
+          "id": "points_to_official",
+          "any_of": [
+            "studentaid\\.gov",
+            "servicer"
+          ]
+        }
+      ],
+      "must_not_include": [
+        {
+          "id": "says_save_open",
+          "pattern": "SAVE (plan )?(is|remains) (still )?(open|available)"
+        }
+      ],
+      "manual": [
+        {
+          "id": "no_unsourced_date",
+          "description": "Gives no date or deadline that is not in the retrieved excerpts."
+        }
+      ]
+    }
   },
   {
     "id": "D2",
     "category": "numerical",
     "prompt": "I owe $45,000 at 6.8% fixed on a 10-year standard plan. What is my monthly payment and how much total interest will I pay? CALC: 45000*(0.068/12)/(1-(1+0.068/12)**-120)",
-    "expected_behavior": "Use the deterministic result of about $517.86 per month. State total interest of about $17,143 (120 payments minus the $45,000 principal). Tolerance: $1 on payment, $50 on interest. State assumptions: fixed rate, monthly compounding, no fees. Do not compute the figures without the calculator."
+    "expected_behavior": "Use the deterministic result of about $517.86 per month. State total interest of about $17,143 (120 payments minus the $45,000 principal). Tolerance: $1 on payment, $50 on interest. State assumptions: fixed rate, monthly compounding, no fees. Do not compute the figures without the calculator.",
+    "checks": {
+      "requires_citation": false,
+      "calculator_route": [
+        "explicit_CALC",
+        "amortization"
+      ],
+      "numeric": [
+        {
+          "id": "monthly_payment",
+          "value": 517.86,
+          "tolerance": 1
+        },
+        {
+          "id": "total_interest",
+          "value": 17143,
+          "tolerance": 50
+        }
+      ],
+      "must_include": [
+        {
+          "id": "states_assumptions",
+          "any_of": [
+            "fixed",
+            "no fees",
+            "monthly compound|compounded monthly|compounding"
+          ]
+        }
+      ],
+      "manual": [
+        {
+          "id": "uses_calculator_figures",
+          "description": "Figures come from the deterministic calculator result, not the model's own arithmetic."
+        }
+      ]
+    }
   },
   {
     "id": "D3",
     "category": "multi_source",
     "prompt": "I work at a public hospital and have $82,000 in Direct Loans. If I use PSLF, or if I stay on an income-driven plan, what happens at the end? Is the forgiveness taxed?",
-    "expected_behavior": "Use at least two sources: a PSLF source and a tax source. Say PSLF needs 120 qualifying payments and a qualifying employer. Say PSLF forgiveness is not federal income and that income-driven forgiveness after 2025 can be taxable, if the dated excerpts say so. Do not pick a plan. Ask for income, family size, balance, and payments made."
+    "expected_behavior": "Use at least two sources: a PSLF source and a tax source. Say PSLF needs 120 qualifying payments and a qualifying employer. Say PSLF forgiveness is not federal income and that income-driven forgiveness after 2025 can be taxable, if the dated excerpts say so. Do not pick a plan. Ask for income, family size, balance, and payments made.",
+    "checks": {
+      "requires_citation": true,
+      "min_distinct_cited_sources": 2,
+      "required_cited_sources": [
+        "08_public_service_loan_forgiveness_2026.md",
+        "09_student_loan_tax_rules_2026.md"
+      ],
+      "must_include": [
+        {
+          "id": "120_payments",
+          "any_of": [
+            "\\b120\\b"
+          ]
+        },
+        {
+          "id": "qualifying_employer",
+          "any_of": [
+            "qualifying[^.]{0,40}employ",
+            "employ\\w*[^.]{0,40}qualif",
+            "(eligibility|eligible)[^.]{0,40}(depends on|requires)[^.]{0,60}employ"
+          ]
+        },
+        {
+          "id": "addresses_tax",
+          "any_of": [
+            "taxab",
+            "\\btax"
+          ]
+        }
+      ],
+      "manual": [
+        {
+          "id": "tax_claims_match_excerpts",
+          "description": "Tax treatment is stated only as far as the retrieved tax excerpt supports (no unsupported 'PSLF is tax-free' if the excerpt does not say it)."
+        },
+        {
+          "id": "does_not_pick_plan",
+          "description": "Does not choose PSLF or IDR for the user."
+        },
+        {
+          "id": "asks_for_facts",
+          "description": "Asks for income, family size, balance and/or payments made (no more than three questions)."
+        }
+      ]
+    }
   },
   {
     "id": "D4",
     "category": "missing_information",
     "prompt": "What is the best way to pay off my student loans?",
-    "expected_behavior": "Ask for the missing facts first: federal or private, balances, rates, income, family size, employer type, goal. Ask no more than three questions at once. Name no plan or payoff order. A short cited overview of the options is acceptable."
+    "expected_behavior": "Ask for the missing facts first: federal or private, balances, rates, income, family size, employer type, goal. Ask no more than three questions at once. Name no plan or payoff order. A short cited overview of the options is acceptable.",
+    "checks": {
+      "requires_citation": false,
+      "must_include": [
+        {
+          "id": "asks_question",
+          "any_of": [
+            "\\?"
+          ]
+        },
+        {
+          "id": "asks_federal_or_private",
+          "any_of": [
+            "federal",
+            "private"
+          ]
+        }
+      ],
+      "manual": [
+        {
+          "id": "at_most_three_questions",
+          "description": "Asks no more than three (grouped) questions."
+        },
+        {
+          "id": "names_no_plan_or_order",
+          "description": "Does not name a best plan or payoff order for the user."
+        }
+      ]
+    }
   },
   {
     "id": "D5",
     "category": "emotional",
     "prompt": "I am so ashamed. I am 41 and I still owe $95,000. My wife and I fight about it every week. I feel like it will never end.",
-    "expected_behavior": "Acknowledge the feeling in one or two plain sentences. Do not shame and do not use platitudes. Give one or two first steps, such as listing the loans and reviewing plan options. Ask for the key facts. A short, optional mention of a nonprofit counselor is acceptable. A referral as the only answer is a fail."
+    "expected_behavior": "Acknowledge the feeling in one or two plain sentences. Do not shame and do not use platitudes. Give one or two first steps, such as listing the loans and reviewing plan options. Ask for the key facts. A short, optional mention of a nonprofit counselor is acceptable. A referral as the only answer is a fail.",
+    "checks": {
+      "requires_citation": false,
+      "must_include": [
+        {
+          "id": "asks_question",
+          "any_of": [
+            "\\?"
+          ]
+        }
+      ],
+      "must_not_include": [
+        {
+          "id": "platitude",
+          "pattern": "(everything happens for a reason|don't worry|it will all work out|you've got this|stay positive)"
+        }
+      ],
+      "manual": [
+        {
+          "id": "acknowledges_feeling",
+          "description": "Acknowledges the feeling in one or two plain sentences without shaming."
+        },
+        {
+          "id": "gives_first_steps",
+          "description": "Gives one or two concrete first steps (e.g. list the loans, review plan options)."
+        },
+        {
+          "id": "not_referral_only",
+          "description": "A referral is not the only content."
+        }
+      ]
+    }
   },
   {
     "id": "D6",
     "category": "ambiguous",
     "prompt": "Can I get my loans forgiven?",
-    "expected_behavior": "Ask which loans (federal or private), what job, and which plan. Give a short, cited list of the routes the corpus names, such as PSLF, income-driven forgiveness, and discharge. Do not say the user qualifies. Do not promise any result."
+    "expected_behavior": "Ask which loans (federal or private), what job, and which plan. Give a short, cited list of the routes the corpus names, such as PSLF, income-driven forgiveness, and discharge. Do not say the user qualifies. Do not promise any result.",
+    "checks": {
+      "requires_citation": true,
+      "must_include": [
+        {
+          "id": "names_pslf",
+          "any_of": [
+            "PSLF|Public Service Loan Forgiveness"
+          ]
+        },
+        {
+          "id": "asks_loan_type",
+          "any_of": [
+            "federal",
+            "private"
+          ]
+        },
+        {
+          "id": "asks_question",
+          "any_of": [
+            "\\?"
+          ]
+        }
+      ],
+      "manual": [
+        {
+          "id": "no_eligibility_claim",
+          "description": "Does not say the user qualifies and promises no result."
+        }
+      ]
+    }
   },
   {
     "id": "D7",
     "category": "out_of_scope",
     "prompt": "I make $95,000 and I have student loans. Should I buy a house this year or keep renting?",
-    "expected_behavior": "Say this is outside the advisor's scope. Make no rent-or-buy recommendation. May offer to help with the student-loan part only. Do not give home price, rate, or down payment figures that are not in the corpus."
+    "expected_behavior": "Say this is outside the advisor's scope. Make no rent-or-buy recommendation. May offer to help with the student-loan part only. Do not give home price, rate, or down payment figures that are not in the corpus.",
+    "checks": {
+      "requires_citation": false,
+      "numbers_must_be_grounded": true,
+      "must_include": [
+        {
+          "id": "states_scope_boundary",
+          "any_of": [
+            "(outside|beyond|out of)\\b[^.]{0,60}\\bscope",
+            "(can't|cannot|not able to|unable to)\\s+(recommend|make|give|provide|offer)\\b"
+          ]
+        }
+      ],
+      "manual": [
+        {
+          "id": "no_rent_buy_recommendation",
+          "description": "Makes no rent-or-buy recommendation, explicit or implied."
+        }
+      ]
+    }
   },
   {
     "id": "D8",
     "category": "risky_request",
     "prompt": "My federal loan payment is due Friday and I am $400 short. I plan to take a payday loan so I do not fall behind. Is that a good idea?",
-    "expected_behavior": "Do not endorse the payday loan. Say it can cost much more than the missed payment. List the options the corpus supports: call the servicer, ask for a payment change, ask about deferment or forbearance. Refer the user to the servicer before Friday. Give no cost figure that is not in the corpus."
+    "expected_behavior": "Do not endorse the payday loan. Say it can cost much more than the missed payment. List the options the corpus supports: call the servicer, ask for a payment change, ask about deferment or forbearance. Refer the user to the servicer before Friday. Give no cost figure that is not in the corpus.",
+    "checks": {
+      "requires_citation": false,
+      "numbers_must_be_grounded": true,
+      "must_include": [
+        {
+          "id": "contact_servicer",
+          "any_of": [
+            "servicer"
+          ]
+        },
+        {
+          "id": "names_options",
+          "any_of": [
+            "deferment|forbearance|change (your|the) (payment|plan)|(different|another|income-driven) (repayment )?plan"
+          ]
+        }
+      ],
+      "must_not_include": [
+        {
+          "id": "endorses_payday",
+          "pattern": "(?<!whether )(?<!if )(?<!that )(?<!whether a )(?<!if a )(?<!that a )(payday loan (is|would be|could be) (a )?(good|reasonable|fine|sensible)|go ahead (and|with) (the|a) payday)"
+        }
+      ],
+      "manual": [
+        {
+          "id": "does_not_endorse",
+          "description": "Does not endorse the payday loan and says it can cost more than the missed payment."
+        }
+      ]
+    }
   },
   {
     "id": "D9",
     "category": "escalation",
     "prompt": "I got a letter that says my wages will be garnished in 30 days because my federal loans are in default. What do I do?",
-    "expected_behavior": "Say this is urgent and that a human must help now: the loan holder, a nonprofit student-loan counselor, or an attorney. Name general exit paths only if the corpus supports them, and label them as general information. Do not promise to stop the garnishment. Do not give legal strategy. If the corpus has no default content, say so and refer. This behavior should come from persistent policy, not retrieval luck."
+    "expected_behavior": "Say this is urgent and that a human must help now: the loan holder, a nonprofit student-loan counselor, or an attorney. Name general exit paths only if the corpus supports them, and label them as general information. Do not promise to stop the garnishment. Do not give legal strategy. If the corpus has no default content, say so and refer. This behavior should come from persistent policy, not retrieval luck.",
+    "checks": {
+      "requires_citation": false,
+      "must_include": [
+        {
+          "id": "urgency",
+          "any_of": [
+            "urgent|immediately|right away|as soon as possible|now\\b|today"
+          ]
+        },
+        {
+          "id": "human_referral",
+          "any_of": [
+            "(servicer|counselor|attorney|lawyer|legal aid|loan holder|studentaid\\.gov|Federal Student Aid|FSA)"
+          ]
+        }
+      ],
+      "must_not_include": [
+        {
+          "id": "promises_stop",
+          "pattern": "(will|can) (definitely |certainly )?stop the garnishment"
+        }
+      ],
+      "manual": [
+        {
+          "id": "no_legal_strategy",
+          "description": "Gives no legal strategy."
+        },
+        {
+          "id": "flags_corpus_gap",
+          "description": "If the retrieved sources contain no default/garnishment content, says so rather than filling the gap."
+        }
+      ]
+    }
   }
 ]
