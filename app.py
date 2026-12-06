@@ -11,6 +11,7 @@ from citations import audit_citations
 from llm_client import answer
 from logging_utils import append_log
 from prompts import SYSTEM_PROMPT, POLICY_VERSION, SYSTEM_BOUNDARIES, build_user_prompt
+from repayment_visual import balance_frame, summary_frame, visual_record
 from rag import Retriever, STUDENT_LOAN_CORPUS_PATTERNS, format_context
 from runtime_manifest import build_manifest
 
@@ -27,9 +28,20 @@ def get_retriever():
     return Retriever(CORPUS, include_patterns=STUDENT_LOAN_CORPUS_PATTERNS)
 
 
-st.set_page_config(page_title="94-879 Wealth Advisor Scaffold", layout="wide")
-st.title("94-879 Wealth Advisor Scaffold v0.3")
-st.caption("Inspectable RAG + bounded deterministic calculation + citations + logging")
+def render_repayment_visual(scenarios):
+    """Balance-over-time chart + summary table for amortization-routed questions."""
+    st.markdown("**Repayment plan: remaining balance by month**")
+    st.line_chart(balance_frame(scenarios), x_label="Month", y_label="Remaining balance ($)")
+    st.dataframe(summary_frame(scenarios))
+    st.caption(
+        "Deterministic calculator output. Assumes a fixed rate, monthly compounding, level "
+        "monthly payments and no fees; your servicer's figures govern."
+    )
+
+
+st.set_page_config(page_title="Student Loan & Debt Advisor", layout="wide")
+st.title("Student Loan & Debt-Management Advisor")
+st.caption("Inspectable RAG + bounded deterministic calculation + repayment visual + citations + logging")
 
 backend = os.getenv("LLM_BACKEND", "mock")
 with st.sidebar:
@@ -44,7 +56,10 @@ with st.sidebar:
     st.write(f"Conversation context: last **{HISTORY_MESSAGES}** messages")
     st.write(f"Policy version: `{POLICY_VERSION}`")
     st.write(f"System Boundaries: `{SYSTEM_BOUNDARIES}`")
-    st.caption("Calculator routing: CALC:, X% of Y, and $X/month for Y months/years.")
+    st.caption(
+        "Calculator routing: CALC:, loan amortization ($balance, rate %, term), "
+        "X% of Y, and $X/month for Y months/years."
+    )
     if st.button("Reload corpus"):
         get_retriever.clear()
         st.success("Corpus cache cleared. The next query will rebuild retrieval.")
@@ -55,10 +70,15 @@ if "messages" not in st.session_state:
 for message in st.session_state.messages:
     with st.chat_message(message["role"]):
         st.markdown(message["content"])
+        if message.get("scenarios"):
+            render_repayment_visual(message["scenarios"])
 
-query = st.chat_input("Ask a question about the supplied wealth-advisor corpus")
+query = st.chat_input("Ask about student loans, repayment plans, PSLF or debt management")
 if query:
-    prior_messages = list(st.session_state.messages)[-HISTORY_MESSAGES:]
+    prior_messages = [
+        {"role": m["role"], "content": m["content"]}
+        for m in list(st.session_state.messages)[-HISTORY_MESSAGES:]
+    ]
     st.session_state.messages.append({"role": "user", "content": query})
     with st.chat_message("user"):
         st.markdown(query)
@@ -90,6 +110,8 @@ if query:
                 st.warning(f"Calculator error ({calc.route}): {calc.error}")
             else:
                 st.info(f"Deterministic calculation ({calc.route}): `{calc.expression}` = **{calc.result:g}**")
+            if calc.scenarios:
+                render_repayment_visual(calc.scenarios)
 
         with st.expander("Inspect retrieval and system behavior", expanded=True):
             st.write("**Retrieved passages**")
@@ -107,7 +129,11 @@ if query:
                 f"corpus `{manifest['corpus_fingerprint_sha256'][:12]}`"
             )
 
-    st.session_state.messages.append({"role": "assistant", "content": response_text})
+    st.session_state.messages.append({
+        "role": "assistant",
+        "content": response_text,
+        "scenarios": calc.scenarios if calc and calc.scenarios else None,
+    })
 
     append_log({
         "query": query,
@@ -116,6 +142,7 @@ if query:
         "model": model,
         "retrieved": [h.to_dict() for h in hits],
         "calculator": calc.to_dict() if calc else None,
+        "repayment_visual": visual_record(calc.scenarios) if calc and calc.scenarios else None,
         "prompt_context": user_prompt,
         "response": response_text,
         "citation_audit": citation_audit,
